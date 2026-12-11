@@ -64,13 +64,14 @@ package doesn't load; without it headings fall back to Georgia. To load it:
 `theme-item`, `theme-field`, `theme-detail`, `theme-blockquote` (10 types),
 `theme-skeleton-heading`, and `theme-skeleton-text`.
 
-Three Sheikah-specific elements sit alongside the standard set:
+Four Sheikah-specific elements sit alongside the standard set:
 
 | Element              | What it is                                                                          | Attributes                        |
 | -------------------- | ----------------------------------------------------------------------------------- | --------------------------------- |
 | `theme-rune-frame`   | The tablet panel: larger cut corners, an inner hairline and glowing corner runes    | `heading`, `active`; slot content |
 | `theme-eye`          | The eye emblem as glowing SVG line art; size it with `--eye-size`                   | `label`, `watching`               |
 | `theme-rune-divider` | A circuit-line divider with glowing nodes; slot text to replace the middle triangle | slot (optional label)             |
+| `theme-spinner`      | Loading indicator: the eye inside turning rune rings; size with `--spinner-size`    | `label`                           |
 
 ### Forms
 

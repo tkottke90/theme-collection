@@ -125,6 +125,7 @@ or any framework that renders DOM.
 | `theme-rune-frame`                              | Tablet panel          | `heading`, `active`; slot content. One per view; use `theme-card` otherwise                                                            |
 | `theme-eye`                                     | Eye emblem            | `label` (omit to hide as decoration), `watching` (pulses the pupil); size with `--eye-size`                                            |
 | `theme-rune-divider`                            | Circuit-line divider  | slot an optional short label                                                                                                           |
+| `theme-spinner`                                 | Loading spinner       | `label` (default "Loading"); size with `--spinner-size`                                                                                |
 
 Form controls are **form-associated**: inside a `<form>` they submit under
 their `name`, reset with the form, follow `<fieldset disabled>`, fire `change`

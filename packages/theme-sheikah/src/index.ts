@@ -21,3 +21,4 @@ export { ThemeSkeletonText } from "./theme-skeleton-text.js";
 export { ThemeRuneFrame } from "./theme-rune-frame.js";
 export { ThemeEye } from "./theme-eye.js";
 export { ThemeRuneDivider } from "./theme-rune-divider.js";
+export { ThemeSpinner } from "./theme-spinner.js";

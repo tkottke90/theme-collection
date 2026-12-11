@@ -158,6 +158,12 @@ export const demoPage = () => html`
               >
             </theme-detail>
             <theme-container>
+              <div style="display: flex; justify-content: center; padding-bottom: 0.75rem">
+                <theme-spinner
+                  label="Opening the shrine"
+                  style="--spinner-size: 3.5rem"
+                ></theme-spinner>
+              </div>
               <theme-skeleton-heading width="50%"></theme-skeleton-heading>
               <theme-skeleton-text></theme-skeleton-text>
               <theme-skeleton-text width="80%"></theme-skeleton-text>
