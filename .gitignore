@@ -10,6 +10,7 @@ packages/theme-pixel-quest/src/generated/
 packages/theme-field-journal-wc/src/generated/
 packages/theme-futuristic-industrial/src/generated/
 packages/theme-zero-dawn/src/generated/
+packages/theme-sheikah/src/generated/
 .compile-theme-tmp-*/
 *.log
 .DS_Store
