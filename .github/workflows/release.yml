@@ -114,7 +114,7 @@ jobs:
         with:
           provider: do-spaces
           source: site
-          destination: themes
+          destination: personal_website/themes
           mode: sync
           html-cache-control: no-cache
           bucket: ${{ vars.DO_SPACES_BUCKET }}
