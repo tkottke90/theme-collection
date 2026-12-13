@@ -29,11 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: tkottke90/ci-actions/actions/setup-npm@v1.1.0
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          npm-token: ${{ secrets.NPM_TOKEN }}
+          node-version: 24
       - run: npm run test --workspaces --if-present
       - run: npm run lint
       - run: npm run typecheck
@@ -84,19 +83,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Logs npm in to the registry (and checks the token with npm whoami);
+      # nothing to install, the job only publishes the built tarballs.
+      - uses: tkottke90/ci-actions/actions/setup-npm@v1.1.0
         with:
-          node-version: 20
+          npm-token: ${{ secrets.NPM_TOKEN }}
+          node-version: 24
+          install: false
       - uses: actions/download-artifact@v4
         with:
           name: tarballs
           path: tarballs
       - name: Publish tarballs
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          echo "//npm.artifacts.tdkottke.com/:_authToken=${NPM_TOKEN}" > "$RUNNER_TEMP/.npmrc"
-          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc" bin/release.sh publish-npm tarballs
+        run: bin/release.sh publish-npm tarballs
 
   deploy-site:
     name: Deploy site
@@ -108,13 +107,18 @@ jobs:
         with:
           name: site
           path: site
-      # BetaHuhn/do-spaces-action@v2, pinned to a commit because it handles
-      # deploy credentials.
-      - uses: BetaHuhn/do-spaces-action@47f34d70b97cced8e8dbb50e2ecfaaf4381593a7
+      # Mirrors the site into themes/ in the Space: files removed from the
+      # build are deleted there too, and nothing outside themes/ is touched.
+      # HTML is sent with no-cache so a release shows up immediately.
+      - uses: tkottke90/ci-actions/actions/s3-upload@v1.1.0
         with:
-          access_key: ${{ secrets.DIGITAL_OCEAN_STORAGE_ID }}
-          secret_key: ${{ secrets.DIGITAL_OCEAN_STORAGE_KEY }}
-          space_name: ${{ vars.DIGITAL_OCEAN_SPACES_NAME }}
-          space_region: ${{ vars.DIGITAL_OCEAN_SPACES_REGION }}
+          provider: do-spaces
           source: site
-          out_dir: themes
+          destination: themes
+          mode: sync
+          html-cache-control: no-cache
+          bucket: ${{ vars.DO_SPACES_BUCKET }}
+          region: ${{ vars.DO_SPACES_REGION }}
+          public-url: ${{ vars.DO_SPACES_PUBLIC_URL }}
+          access-key-id: ${{ secrets.DO_SPACES_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.DO_SPACES_SECRET_ACCESS_KEY }}

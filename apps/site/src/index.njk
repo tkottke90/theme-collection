@@ -1,13 +1,124 @@
 ---
 layout: base.njk
 title: Theme Collection
+fullBleed: true
 ---
 
-<h1>Theme Collection</h1>
-<p>
-  A collection of drop-in CSS themes and component libraries, published as
-  <code>@tkottke90/theme-*</code> npm packages. Themes range from a single
-  CSS file to full component libraries, built as either framework-agnostic
-  Web Components or Preact/React components depending on the package.
-</p>
-<p><a href="{{ '/packages/' | url }}">Browse the {{ packages.length }} available theme(s) →</a></p>
+{% set themes = packages | rejectattr("isStarter") %}
+{% set starters = packages | selectattr("isStarter") %}
+{% set showcase = themes | selectattr("screenshot") %}
+{% set kindLabels = { css: "CSS", wc: "Web Components", preact: "Preact" } %}
+{% set container = "mx-auto w-full max-w-(--content-max) px-4 nav:px-8" %}
+
+{# ---- Hero ---- #}
+<section
+  class="border-b border-border bg-linear-to-br from-apple-50 via-bg to-steel-blue-100 dark:from-apple-950 dark:via-bg dark:to-steel-blue-900"
+>
+  <div class="{{ container }} grid items-center gap-12 py-16 nav:grid-cols-[1.1fr_1fr] nav:py-24">
+    <div>
+      <span class="tdk-badge tdk-badge-green mb-4">v{{ packages[0].version }} · {{ themes.length }} themes</span>
+      <h1 class="text-3xl nav:text-display">Drop-in themes for the web</h1>
+      <p class="mb-8 max-w-prose text-lg text-fg-muted">
+        Hand-built design themes, published as <code>@tkottke90/theme-*</code>
+        packages. Pick a look, install it in one line, and get a full set of
+        styled, form-ready components.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a class="tdk-btn tdk-btn-lg" href="{{ '/packages/' | url }}">Browse themes</a>
+        <a class="tdk-btn tdk-btn-lg tdk-btn-outlined" href="{{ site.repoUrl }}">View on GitHub</a>
+      </div>
+    </div>
+
+    {# A fanned stack of the first three theme previews; decorative. #}
+    <div class="relative mx-auto aspect-[4/3] w-full max-w-md" aria-hidden="true">
+      {% set fan = [
+        "left-0 top-8 -rotate-6",
+        "right-0 top-0 rotate-4",
+        "left-1/2 top-16 -translate-x-1/2 z-10"
+      ] %}
+      {% for pkg in showcase %}
+        {% if loop.index <= 3 %}
+          <img
+            class="absolute {{ fan[loop.index0] }} aspect-[4/3] w-3/5 rounded-lg border border-border object-cover object-top shadow-overlay"
+            src="{{ pkg.screenshot | url }}"
+            alt=""
+          />
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---- Kinds ---- #}
+<section class="{{ container }} py-16">
+  <h2 class="text-2xl">Pick the shape that fits your project</h2>
+  <p class="mb-8 text-fg-muted">Every theme comes in one of three forms.</p>
+  <div class="grid gap-4 nav:grid-cols-3">
+    {% set kinds = [
+      { key: "css", title: "CSS only", body: "A single compiled stylesheet. Link it on any page and style plain HTML; no JavaScript needed." },
+      { key: "wc", title: "Web Components", body: "Custom elements built with Lit. Framework-agnostic, so they work in plain HTML or inside any framework." },
+      { key: "preact", title: "Preact components", body: "Components with a React-compatible API, for apps already built from components." }
+    ] %}
+    {% for kind in kinds %}
+      <div class="tdk-card">
+        <div class="tdk-card-body">
+          <h3 class="flex items-center justify-between gap-2">
+            {{ kind.title }}
+            <span class="tdk-badge">{{ (themes | where("kind", kind.key)).length }}</span>
+          </h3>
+          <p class="mb-0 text-fg-muted">{{ kind.body }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <p class="mt-4 text-sm text-fg-muted">
+    Building your own? {{ starters.length }} starter templates cover each form.
+  </p>
+</section>
+
+{# ---- Gallery ---- #}
+<section class="border-y border-border bg-surface-sunken">
+  <div class="{{ container }} py-16">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl">The collection</h2>
+        <p class="mb-0 text-fg-muted">Open any theme to see install steps and its live Storybook.</p>
+      </div>
+      <a class="tdk-btn tdk-btn-outlined" href="{{ '/packages/' | url }}">All packages</a>
+    </div>
+    <ul class="grid list-none gap-6 p-0 sm:grid-cols-2">
+      {% for pkg in showcase %}
+        <li>
+          <a
+            class="tdk-card group block no-underline transition hover:-translate-y-1 hover:shadow-raised"
+            href="{{ ('/packages/' + pkg.dirName + '/') | url }}"
+          >
+            <img
+              class="block aspect-[16/10] w-full border-b border-border object-cover object-top"
+              src="{{ pkg.screenshot | url }}"
+              alt="Preview of {{ pkg.name }}"
+              loading="lazy"
+            />
+            <div class="flex items-center justify-between gap-2 px-5 py-4">
+              <span class="font-bold text-fg group-hover:text-link">{{ pkg.name | replace("@tkottke90/", "") }}</span>
+              <span class="tdk-badge">{{ kindLabels[pkg.kind] }}</span>
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ---- Install ---- #}
+{% set example = showcase[0] %}
+<section class="{{ container }} grid items-center gap-8 py-16 nav:grid-cols-[1fr_1.4fr]">
+  <div>
+    <h2 class="text-2xl">Install in one line</h2>
+    <p class="mb-0 text-fg-muted">
+      Each theme ships as a tarball on its GitHub release. Point npm at the URL;
+      no registry account needed.
+    </p>
+  </div>
+  {% codeblock %}npm install {{ example.releaseUrl }}{% endcodeblock %}
+</section>

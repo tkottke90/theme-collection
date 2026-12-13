@@ -14,7 +14,7 @@ compatibility: >
   Requires git, npm and an authenticated GitHub CLI (`gh`), and must be run
   from `main` with a clean tree. Pushing the tag triggers
   `.github/workflows/release.yml`, which needs the `NPM_TOKEN` secret and the
-  DIGITAL_OCEAN_* secrets/variables (see CONTRIBUTING.md "Releasing"). Specific
+  DO_SPACES_* secrets/variables (see CONTRIBUTING.md "Releasing"). Specific
   to this repo: tag convention and `bin/release.sh` phases.
 ---
 

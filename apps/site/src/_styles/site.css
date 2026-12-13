@@ -1,0 +1,87 @@
+/* Entry stylesheet for the site. Compiled by the eleventy.before hook in
+   eleventy.config.js to _site/css/site.css. Tailwind scans src/ for the
+   classes the templates use. */
+@import "tailwindcss" source("../");
+@import "./tdk_design.tailwind.css";
+/* Shortcode markup (e.g. {% codeblock %}) is written in the config file. */
+@source "../../eleventy.config.js";
+
+/* Site-only additions the design system doesn't cover. */
+@layer base {
+  pre {
+    background: var(--surface-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    margin: 0 0 var(--space-4);
+    overflow-x: auto;
+  }
+  pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  /* {% codeblock %} (eleventy.config.js): copy button hidden until the block
+     is hovered, ghosted until the button itself is hovered. */
+  .codeblock {
+    --codeblock-btn: 30px;
+    position: relative;
+    margin: 0 0 var(--space-4);
+  }
+  .codeblock:last-child {
+    margin-bottom: 0;
+  }
+  .codeblock pre {
+    margin: 0;
+    /* Reserve a strip above the code for the button (top offset +
+       button + a gap), so lines that scroll horizontally never pass under it. */
+    padding-top: calc(var(--space-2) + var(--codeblock-btn) + var(--space-2));
+  }
+  .codeblock-copy {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--codeblock-btn);
+    height: var(--codeblock-btn);
+    padding: 0;
+    cursor: pointer;
+    background: var(--surface-card);
+    color: var(--fg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .codeblock:hover .codeblock-copy,
+  .codeblock:focus-within .codeblock-copy {
+    opacity: 0.5;
+  }
+  .codeblock .codeblock-copy:hover,
+  .codeblock .codeblock-copy:focus-visible,
+  .codeblock-copy[data-copied] {
+    opacity: 1;
+    color: var(--fg);
+  }
+  .codeblock-copy[data-copied] {
+    color: var(--success);
+  }
+  .codeblock-icon-check,
+  .codeblock-copy[data-copied] .codeblock-icon-copy {
+    display: none;
+  }
+  .codeblock-copy[data-copied] .codeblock-icon-check {
+    display: block;
+  }
+  /* No hover on touch screens: keep the button ghosted so it can be found. */
+  @media (hover: none) {
+    .codeblock-copy {
+      opacity: 0.5;
+    }
+  }
+}
