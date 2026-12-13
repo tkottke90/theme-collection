@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ title }} · Theme Collection</title>
+    <title>TDK · Theme Collection{% if title %} · {{ title }}{% endif %}</title>
     <script>
       // The design system's dark theme keys off data-theme, not the OS
       // setting, so mirror prefers-color-scheme onto <html>.
@@ -27,6 +27,8 @@
   </head>
   <body>
     <header class="tdk-header">
+      <a class="tdk-header-brand" href="{{ 'https://tdkottke.com' | url }}">TDK</a>
+      <span> · </span>
       <a class="tdk-header-brand no-underline" href="{{ '/' | url }}">Theme Collection</a>
       <nav class="flex flex-1 items-center gap-1">
         <a class="tdk-header-link" href="{{ '/' | url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
