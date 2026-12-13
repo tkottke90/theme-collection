@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-hexagon-tactical",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dark, carbon-fibre tactical/control-panel Web Component theme (Lit) with cut-corner bevelled panels, a lime-green primary accent, blue/rust tile colors, and a red alert state, plus bonus hex-grid node-board components.",
   "license": "MIT",
   "type": "module",

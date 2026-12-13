@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-pixel-quest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pixel-art RPG stat-sheet Web Component theme (Lit) with a parchment background, dark-green pixel-stepped panel borders, and gold accents.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-zero-dawn",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero Dawn Web Component theme (Lit) — light machine plates over dark cores, cyan seams, and hand-painted tribal glyphs, drawn in SVG.",
   "license": "MIT",
   "type": "module",
