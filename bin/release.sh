@@ -218,6 +218,9 @@ tag_message() { # <tag>
 publish_npm() {
   local dir="${1:-}" f name version existing n=0 skipped=0
   [ -d "$dir" ] || die "usage: publish-npm <dir-with-tgz>"
+  # Absolute paths: npm 11 reads a bare relative path like tarballs/x.tgz as
+  # a GitHub "owner/repo" spec and tries to clone it.
+  dir="$(cd "$dir" && pwd)"
   for f in "$dir"/*.tgz; do
     [ -e "$f" ] || die "no .tgz files in $dir"
     name="$(tar -xOzf "$f" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).name')"
