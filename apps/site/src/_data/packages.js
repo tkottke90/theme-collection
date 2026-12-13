@@ -24,6 +24,14 @@ function demoQuery(dirName) {
   }
 }
 
+/** "wc" (Lit Web Components), "preact" (Preact components) or "css" (stylesheet only). */
+function kindOf(pkg) {
+  const deps = { ...pkg.dependencies, ...pkg.peerDependencies };
+  if ("lit" in deps) return "wc";
+  if ("preact" in deps || "react" in deps) return "preact";
+  return "css";
+}
+
 export default function () {
   return readdirSync(packagesDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -37,6 +45,9 @@ export default function () {
         tarballName,
         releaseUrl: `${repoUrl}/releases/download/v${pkg.version}/${tarballName}`,
         dirName: entry.name,
+        kind: kindOf(pkg),
+        // theme-starter-* packages are reference templates, not showcase themes.
+        isStarter: entry.name.startsWith("theme-starter-"),
         storybookQuery: demoQuery(entry.name),
         // Copied to this path by eleventy.config.js; null when the package has no screenshot.
         screenshot: existsSync(path.join(packagesDir, entry.name, "docs", "screenshot.png"))

@@ -53,6 +53,11 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
 
+  // Nunjucks' selectattr can't compare values: `packages | where("kind", "wc")`.
+  eleventyConfig.addFilter("where", (items, key, value) =>
+    items.filter((item) => item[key] === value),
+  );
+
   // {% codeblock %}…{% endcodeblock %}: a <pre><code> block with a copy
   // button. The body is rendered (so {{ vars }} work) and then HTML-escaped,
   // so write it as plain text. Styles live in src/_styles/site.css, the

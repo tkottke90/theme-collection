@@ -34,6 +34,7 @@
         <a class="tdk-header-link ml-auto" href="https://github.com/tkottke90/theme-collection">GitHub</a>
       </nav>
     </header>
-    <main class="mx-auto max-w-(--content-max) px-4 py-6 nav:px-8">{{ content | safe }}</main>
+    {# fullBleed pages (the home page) lay out their own full-width sections. #}
+    <main class="{{ '' if fullBleed else 'mx-auto max-w-(--content-max) px-4 py-6 nav:px-8' }}">{{ content | safe }}</main>
   </body>
 </html>
