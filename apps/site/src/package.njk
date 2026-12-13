@@ -11,7 +11,7 @@ eleventyComputed:
 
 <h1>{{ pkg.name }} <small>v{{ pkg.version }}</small></h1>
 <p>{{ pkg.description }}</p>
-<p><a href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}">View Storybook →</a></p>
+<p><a href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}{{ pkg.storybookQuery }}">View Storybook →</a></p>
 
 <h2>Install</h2>
 <p>
