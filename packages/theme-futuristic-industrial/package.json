@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-futuristic-industrial",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "description": "Light, stencilled industrial/hazard-tape Web Component theme (Lit) with a mono display font, orange/charcoal caution-tag palette, and resizable SVG panel frames (chamfered corners, rivets, hazard-stripe accent) on Card, Container, and a bonus ID-plate readout component.",
   "license": "MIT",
   "type": "module",

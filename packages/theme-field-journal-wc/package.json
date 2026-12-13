@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-field-journal-wc",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "description": "Fantasy/medieval \"leather-bound explorer's field journal\" Web Component theme (Lit): a leather book cover with colored tabs, parchment pages with a ruled double frame and corner flourishes, and hand-placed content (ribbon headings, quest cards, taped sketches, handwritten notes) on top of the repo's baseline component set.",
   "license": "MIT",
   "type": "module",
