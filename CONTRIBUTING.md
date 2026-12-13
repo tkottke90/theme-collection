@@ -246,13 +246,24 @@ Release + tarballs) -> `publish-npm` (private registry, skipping versions that
 already exist) -> `deploy-site` (DigitalOcean Spaces, under `/themes/`).
 A tag like `vX.Y.Z-dry-run-<timestamp>` runs `verify` and `build` only.
 
-Repository secrets and variables the workflow needs:
+All workflows (`ci.yml`, `site-build.yml`, `release.yml`) run on
+`ubuntu-latest` with Node 24 and use shared actions from
+[`tkottke90/ci-actions`](https://github.com/tkottke90/ci-actions), pinned to a
+release tag: `setup-npm` installs Node, logs npm in to the private registry and
+runs `npm ci`; `s3-upload` mirrors the built site into `themes/` in the Space
+(files dropped from the build are deleted there too). Secrets and variables are
+synced into the repo by the Infisical integration, under the names
+`ci-actions` expects:
 
-| Name                                                       | Kind     | Used for                 |
-| ---------------------------------------------------------- | -------- | ------------------------ |
-| `NPM_TOKEN`                                                | secret   | publish to the registry  |
-| `DIGITAL_OCEAN_STORAGE_ID`, `DIGITAL_OCEAN_STORAGE_KEY`    | secret   | Spaces upload            |
-| `DIGITAL_OCEAN_SPACES_NAME`, `DIGITAL_OCEAN_SPACES_REGION` | variable | Spaces bucket and region |
+| Name                                                     | Kind     | Used for                                 |
+| -------------------------------------------------------- | -------- | ---------------------------------------- |
+| `NPM_TOKEN`                                              | secret   | `npm ci` in every job; publishing        |
+| `DO_SPACES_ACCESS_KEY_ID`, `DO_SPACES_SECRET_ACCESS_KEY` | secret   | Spaces upload                            |
+| `DO_SPACES_BUCKET`, `DO_SPACES_REGION`                   | variable | Spaces bucket and region                 |
+| `DO_SPACES_PUBLIC_URL`                                   | variable | optional; base URL in the deploy summary |
+
+Every CI job installs through the private registry, so PRs need `NPM_TOKEN`;
+PRs from forks don't receive secrets and will fail at install.
 
 Installing a released package needs a registry token; each package page on the
 site shows the `.npmrc` setup and the tarball download link.

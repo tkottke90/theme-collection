@@ -5,17 +5,18 @@ on:
   push:
     branches: [main]
 
+# setup-npm (tkottke90/ci-actions) installs Node, logs npm in to the private
+# registry with NPM_TOKEN and runs `npm ci`. Pinned to a release tag.
 jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: tkottke90/ci-actions/actions/setup-npm@v1.1.0
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          npm-token: ${{ secrets.NPM_TOKEN }}
+          node-version: 24
       - run: npm run test --workspaces --if-present
 
   lint:
@@ -23,11 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: tkottke90/ci-actions/actions/setup-npm@v1.1.0
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          npm-token: ${{ secrets.NPM_TOKEN }}
+          node-version: 24
       - run: npm run lint
       - run: npm run typecheck
 
@@ -36,9 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: tkottke90/ci-actions/actions/setup-npm@v1.1.0
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          npm-token: ${{ secrets.NPM_TOKEN }}
+          node-version: 24
       - run: npm run format:check
