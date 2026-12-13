@@ -1,7 +1,7 @@
 {
   "name": "theme-collection",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Collection of drop-in CSS themes and component libraries, distributed privately as @tkottke90/theme-* npm packages.",
   "license": "MIT",
   "engines": {
