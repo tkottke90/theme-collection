@@ -4,15 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{ title }} · Theme Collection</title>
+    <script>
+      // The design system's dark theme keys off data-theme, not the OS
+      // setting, so mirror prefers-color-scheme onto <html>.
+      (function () {
+        var query = window.matchMedia("(prefers-color-scheme: dark)");
+        var apply = function () {
+          document.documentElement.dataset.theme = query.matches ? "dark" : "light";
+        };
+        apply();
+        query.addEventListener("change", apply);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Source+Code+Pro:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="{{ '/css/site.css' | url }}" />
+    <script src="{{ '/js/codeblock.js' | url }}" defer></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <a href="{{ '/' | url }}">Home</a>
-        <a href="{{ '/packages/' | url }}">Themes</a>
-        <a href="https://github.com/tkottke90/theme-collection">GitHub</a>
+    <header class="tdk-header">
+      <a class="tdk-header-brand no-underline" href="{{ '/' | url }}">Theme Collection</a>
+      <nav class="flex flex-1 items-center gap-1">
+        <a class="tdk-header-link" href="{{ '/' | url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
+        <a class="tdk-header-link" href="{{ '/packages/' | url }}" {% if '/packages/' in page.url %}aria-current="page"{% endif %}>Themes</a>
+        <a class="tdk-header-link ml-auto" href="https://github.com/tkottke90/theme-collection">GitHub</a>
       </nav>
     </header>
-    <main>{{ content | safe }}</main>
+    <main class="mx-auto max-w-(--content-max) px-4 py-6 nav:px-8">{{ content | safe }}</main>
   </body>
 </html>

@@ -9,36 +9,61 @@ eleventyComputed:
   title: "{{ pkg.name }}"
 ---
 
-<h1>{{ pkg.name }} <small>v{{ pkg.version }}</small></h1>
-<p>{{ pkg.description }}</p>
-<p><a href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}{{ pkg.storybookQuery }}">View Storybook →</a></p>
+<h1 class="flex flex-wrap items-center gap-2">
+  {{ pkg.name }} <span class="tdk-badge">v{{ pkg.version }}</span>
+</h1>
+<p class="text-fg-muted">{{ pkg.description }}</p>
+<p>
+  <a class="tdk-btn tdk-btn-sm tdk-btn-outlined" href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}{{ pkg.storybookQuery }}">View Storybook</a>
+</p>
 
 <h2>Install</h2>
 <p>
-  This package is distributed privately. It is not on public npm. Pick one of
-  the two options below.
+  This package is not on the public npm registry. Install it straight from its
+  <a href="{{ site.repoUrl }}/releases/tag/v{{ pkg.version }}">v{{ pkg.version }} GitHub release</a>:
+</p>
+{% codeblock %}npm install {{ pkg.releaseUrl }}{% endcodeblock %}
+<p>
+  npm downloads the tarball and installs its dependencies. The URL pins this
+  exact version, so <code>npm update</code> won't upgrade it; to move to a newer
+  release, run <code>npm install</code> again with that release's URL.
 </p>
 
-<h3>Option 1: private registry</h3>
+<h3>Install from a downloaded tarball</h3>
 <p>
-  Requires a registry token. Ask the maintainer for one, then add this to your
-  project's <code>.npmrc</code> and export the token as <code>NPM_TOKEN</code>:
+  To keep a local copy, <a href="{{ pkg.releaseUrl }}">download {{ pkg.tarballName }}</a>
+  and install the file:
 </p>
-<pre><code>@tkottke90:registry={{ site.registryUrl }}
-//{{ site.registryHost }}/:_authToken=${NPM_TOKEN}</code></pre>
-<pre><code>npm install {{ pkg.name }}</code></pre>
-
-<h3>Option 2: download the tarball</h3>
-<p>
-  <a href="{{ pkg.releaseUrl }}">Download {{ pkg.tarballName }}</a>
-  (from the <a href="{{ site.repoUrl }}/releases/tag/v{{ pkg.version }}">v{{ pkg.version }} release</a>).
-  Then either install it directly:
-</p>
-<pre><code>npm install ./{{ pkg.tarballName }}</code></pre>
+{% codeblock %}npm install ./{{ pkg.tarballName }}{% endcodeblock %}
 <p>or unpack it into <code>node_modules</code> yourself:</p>
-<pre><code>mkdir -p node_modules/{{ pkg.name }}
-tar -xzf {{ pkg.tarballName }} -C node_modules/{{ pkg.name }} --strip-components=1</code></pre>
+{% codeblock %}mkdir -p node_modules/{{ pkg.name }}
+tar -xzf {{ pkg.tarballName }} -C node_modules/{{ pkg.name }} --strip-components=1{% endcodeblock %}
 <p>
   Manual unpacking skips dependency installation. If the package lists
   dependencies, run <code>npm install</code> in your project afterwards.
 </p>
+
+<details class="group tdk-card mt-6">
+  <summary class="flex cursor-pointer list-none flex-wrap items-center gap-2 px-5 py-4 font-semibold">
+    {# A flex <summary> drops the browser's disclosure triangle, so draw one. #}
+    <span aria-hidden="true" class="inline-block transition-transform group-open:rotate-90">▸</span>
+    Private registry
+    <span class="tdk-badge tdk-badge-warning">Requires prior authorization</span>
+  </summary>
+  <div class="tdk-card-body border-t border-border">
+    <p>
+      <strong>Only for users the maintainer has already granted access.</strong>
+      The registry rejects requests without a token issued to you, and tokens are
+      not available on request through this site. If you don't already have one,
+      use the GitHub release above.
+    </p>
+    <p>
+      With your token, add this to your project's <code>.npmrc</code> and export
+      the token as <code>NPM_TOKEN</code>:
+    </p>
+    {% codeblock %}@tkottke90:registry={{ site.registryUrl }}
+//{{ site.registryHost }}/:_authToken=${NPM_TOKEN}{% endcodeblock %}
+    <p>Then install by name:</p>
+    {% codeblock %}npm install {{ pkg.name }}{% endcodeblock %}
+  </div>
+</details>

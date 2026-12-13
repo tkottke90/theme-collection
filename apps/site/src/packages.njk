@@ -4,49 +4,33 @@ title: Themes
 permalink: /packages/
 ---
 
-<style>
-  .packages {
-    list-style: none;
-    padding: 0;
-  }
-  .package {
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    gap: 1.5rem;
-    align-items: start;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid #ddd;
-  }
-  .package-preview img {
-    display: block;
-    width: 100%;
-    /* Screenshots are full-page and tall; show the top of the demo. */
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: top;
-    border: 1px solid #ddd;
-  }
-  @media (max-width: 600px) {
-    .package {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
 <h1>Themes</h1>
-<ul class="packages">
+<ul class="flex list-none flex-col gap-4 p-0">
   {% for pkg in packages %}
-    <li class="package">
-      <div>
-        <h2>{{ pkg.name }} <small>v{{ pkg.version }}</small></h2>
-        <p>{{ pkg.description }}</p>
-        <a href="{{ ('/packages/' + pkg.dirName + '/') | url }}">Install &amp; download →</a>
-        ·
-        <a href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}{{ pkg.storybookQuery }}">View Storybook →</a>
+    {% set storybookUrl = ('/storybooks/' + pkg.dirName + '/') | url %}
+    <li class="tdk-card grid grid-cols-1 nav:grid-cols-[3fr_1fr]">
+      <div class="tdk-card-body">
+        <h2 class="flex flex-wrap items-center gap-2">
+          {{ pkg.name }} <span class="tdk-badge">v{{ pkg.version }}</span>
+        </h2>
+        <p class="text-fg-muted">{{ pkg.description }}</p>
+        <div class="flex flex-wrap gap-2">
+          <a class="tdk-btn tdk-btn-sm" href="{{ ('/packages/' + pkg.dirName + '/') | url }}">Install &amp; download</a>
+          <a class="tdk-btn tdk-btn-sm tdk-btn-outlined" href="{{ storybookUrl }}{{ pkg.storybookQuery }}">View Storybook</a>
+        </div>
       </div>
       {% if pkg.screenshot %}
-        <a class="package-preview" href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}{{ pkg.storybookQuery }}">
-          <img src="{{ pkg.screenshot | url }}" alt="Preview of {{ pkg.name }}" loading="lazy" />
+        <a
+          class="block border-t border-border nav:border-t-0 nav:border-l"
+          href="{{ storybookUrl }}{{ pkg.storybookQuery }}"
+        >
+          {# Screenshots are full-page and tall; show the top of the demo. #}
+          <img
+            class="block aspect-4/3 h-full w-full object-cover object-top"
+            src="{{ pkg.screenshot | url }}"
+            alt="Preview of {{ pkg.name }}"
+            loading="lazy"
+          />
         </a>
       {% endif %}
     </li>
