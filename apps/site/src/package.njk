@@ -12,6 +12,13 @@ eleventyComputed:
 <h1 class="flex flex-wrap items-center gap-2">
   {{ pkg.name }} <span class="tdk-badge">v{{ pkg.version }}</span>
 </h1>
+{% if pkg.screenshot %}
+  <img
+    class="mb-2 block w-full rounded-lg border border-border"
+    src="{{ pkg.screenshot | url }}"
+    alt="Preview of {{ pkg.name }}"
+  />
+{% endif %}
 <p class="text-fg-muted">{{ pkg.description }}</p>
 <p>
   <a class="tdk-btn tdk-btn-sm tdk-btn-outlined" href="{{ ('/storybooks/' + pkg.dirName + '/') | url }}{{ pkg.storybookQuery }}">View Storybook</a>
