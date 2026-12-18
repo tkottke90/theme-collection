@@ -1,5 +1,5 @@
 import "./theme-spinner.js";
-import type { ThemeSpinner } from "./theme-spinner.js";
+import { ThemeSpinner } from "./theme-spinner.js";
 
 describe("theme-spinner", () => {
   it("is a status region named Loading by default", async () => {
@@ -43,5 +43,17 @@ describe("theme-spinner eye", () => {
     expect(el.shadowRoot?.querySelector(".gaze circle.solid")).not.toBeNull();
     expect(el.shadowRoot?.querySelector("clipPath#lid")).not.toBeNull();
     el.remove();
+  });
+});
+
+describe("theme-spinner geometry", () => {
+  it("pivots its animations on scale-independent origins", () => {
+    // `transform-origin: 50px 50px` doesn't scale with the SVG, so the rings
+    // and orbit wobbled off-centre at any size but 100px.
+    const css = [ThemeSpinner.styles]
+      .flat()
+      .map((s) => (s as { cssText: string }).cssText)
+      .join("");
+    expect(css).not.toMatch(/transform-origin:\s*\d+px/);
   });
 });

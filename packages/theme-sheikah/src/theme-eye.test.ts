@@ -1,5 +1,5 @@
 import "./theme-eye.js";
-import type { ThemeEye } from "./theme-eye.js";
+import { ThemeEye } from "./theme-eye.js";
 
 describe("theme-eye", () => {
   it("is hidden from assistive tech without a label", async () => {
@@ -29,5 +29,15 @@ describe("theme-eye", () => {
     await el.updateComplete;
     expect(el.hasAttribute("watching")).toBe(true);
     el.remove();
+  });
+});
+
+describe("theme-eye geometry", () => {
+  it("pivots its blink on a scale-independent origin", () => {
+    const css = [ThemeEye.styles]
+      .flat()
+      .map((s) => (s as { cssText: string }).cssText)
+      .join("");
+    expect(css).not.toMatch(/transform-origin:\s*\d+px/);
   });
 });

@@ -38,8 +38,10 @@ export class ThemeEye extends LitElement {
       .stone {
         stroke: var(--color-stone-300);
       }
+      /* Percent origins track the drawing as it scales; px origins don't. */
       .blink {
-        transform-origin: 50px 52px;
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
       }
       :host([watching]) .blink {
         animation: eye-blink 3.5s ease-in-out infinite;

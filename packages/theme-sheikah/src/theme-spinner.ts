@@ -37,11 +37,17 @@ export class ThemeSpinner extends LitElement {
       .stone {
         stroke: var(--color-stone-300);
       }
+      /* Percent origins track the drawing as it scales; px origins don't. The
+         rings and orbit spin about the middle of the 100x100 view box. */
       .outer,
       .inner,
-      .orbit,
+      .orbit {
+        transform-origin: 50% 50%;
+      }
+      /* The lid's own box is centred on the eye, so fill-box closes it on the lid line. */
       .blink {
-        transform-origin: 50px 52px;
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
       }
       .outer {
         animation: spin 9s linear infinite;
