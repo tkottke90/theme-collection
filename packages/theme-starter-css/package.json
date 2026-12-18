@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-starter-css",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Starter CSS theme (Tailwind v4-based) — reference template for @tkottke90/theme-* CSS-only packages.",
   "license": "MIT",
   "type": "module",

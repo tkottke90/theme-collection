@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-starter-wc",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Starter Web Component theme (Lit) — reference template for @tkottke90/theme-* framework-agnostic component packages.",
   "license": "MIT",
   "type": "module",

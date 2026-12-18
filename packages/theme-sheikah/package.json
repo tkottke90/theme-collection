@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-sheikah",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "Sheikah: a dark-only Web Component theme (Lit) of glowing teal runes on ancient stone, inspired by the ancient technology of Breath of the Wild / Tears of the Kingdom.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/theme-network-ops",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dark, monitoring-dashboard themed CSS theme (Tailwind v4-based) with coral accents, inspired by a network-topology dashboard design.",
   "license": "MIT",
   "type": "module",
