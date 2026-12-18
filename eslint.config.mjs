@@ -12,6 +12,7 @@ export default tseslint.config(
       "**/_site/**",
       "**/node_modules/**",
       "**/coverage/**",
+      "**/.hashbrown/**",
     ],
   },
   js.configs.recommended,

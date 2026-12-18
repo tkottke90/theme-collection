@@ -18,3 +18,4 @@ packages/theme-sheikah/src/generated/
 .env.*
 !.env.example
 .tsconfig.typecheck.json
+.hashbrown/
