@@ -10,7 +10,7 @@ const meta: Meta = {
       title: "Eye",
       description: [
         "The eye emblem from the source art: three crest triangles over an eye with a glowing pupil, drawn as thin teal and stone line art in SVG, so it scales to any size.",
-        "Set label to give it an accessible name, or leave it empty and it is hidden as decoration. The watching attribute pulses the pupil, which makes it a loader or a listening indicator; the pulse stops for reduced motion.",
+        "Set label to give it an accessible name, or leave it empty and it is hidden as decoration. The watching attribute makes the eye blink and its pupil look around, which makes it a quiet loader or a listening indicator; the motion stops for reduced motion.",
       ],
     },
   },

@@ -5,7 +5,8 @@ import { themeStyles } from "./generated/theme-styles.js";
 /**
  * The eye emblem: three crest triangles over an eye, drawn as thin glowing
  * line art. Pure SVG so it scales to any size and takes its colour from the
- * theme; `watching` makes the pupil pulse, for loading or "listening" states.
+ * theme; `watching` makes the eye blink and its pupil look around, for loading or
+ * "listening" states.
  */
 @customElement("theme-eye")
 export class ThemeEye extends LitElement {
@@ -36,23 +37,49 @@ export class ThemeEye extends LitElement {
       .stone {
         stroke: var(--color-stone-300);
       }
-      :host([watching]) .pupil {
+      .blink {
         transform-origin: 50px 52px;
-        animation: eye-pulse 2.4s ease-in-out infinite;
       }
-      @keyframes eye-pulse {
+      :host([watching]) .blink {
+        animation: eye-blink 3.5s ease-in-out infinite;
+      }
+      :host([watching]) .gaze {
+        animation: eye-gaze 6s ease-in-out infinite;
+      }
+      @keyframes eye-blink {
         0%,
+        90%,
         100% {
-          transform: scale(1);
-          opacity: 0.7;
+          transform: scaleY(1);
         }
-        50% {
-          transform: scale(1.35);
-          opacity: 1;
+        94% {
+          transform: scaleY(0.06);
+        }
+      }
+      @keyframes eye-gaze {
+        0%,
+        12% {
+          transform: translate(0, 0);
+        }
+        22%,
+        38% {
+          transform: translate(-9px, 1px);
+        }
+        50%,
+        64% {
+          transform: translate(9px, 0);
+        }
+        76%,
+        86% {
+          transform: translate(1px, -3px);
+        }
+        100% {
+          transform: translate(0, 0);
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        :host([watching]) .pupil {
+        :host([watching]) .blink,
+        :host([watching]) .gaze {
           animation: none;
         }
       }
@@ -74,10 +101,19 @@ export class ThemeEye extends LitElement {
       <path class="solid" d="M50 4 L58 18 L42 18 Z" />
       <path class="solid" d="M26 12 L38 22 L22 26 Z" />
       <path class="solid" d="M74 12 L78 26 L62 22 Z" />
-      <path class="line stone" d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" />
-      <circle class="line" cx="50" cy="52" r="15" />
-      <circle class="solid pupil" cx="50" cy="52" r="6" />
+      <g class="blink">
+        <path class="line stone" d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" />
+        <g clip-path="url(#lid)">
+          <g class="gaze">
+            <circle class="line" cx="50" cy="52" r="15" />
+            <circle class="solid" cx="50" cy="52" r="6" />
+          </g>
+        </g>
+      </g>
       <path class="line stone" d="M50 67 L50 78" />
+      <defs>
+        <clipPath id="lid"><path d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" /></clipPath>
+      </defs>
     </svg>`;
   }
 }

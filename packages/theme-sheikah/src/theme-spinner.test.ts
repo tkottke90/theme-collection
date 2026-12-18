@@ -33,3 +33,15 @@ describe("theme-spinner", () => {
     el.remove();
   });
 });
+
+describe("theme-spinner eye", () => {
+  it("has an eyelid that blinks and a gaze group that moves the pupil", async () => {
+    const el = document.createElement("theme-spinner") as ThemeSpinner;
+    document.body.appendChild(el);
+    await el.updateComplete;
+    expect(el.shadowRoot?.querySelector(".blink")).not.toBeNull();
+    expect(el.shadowRoot?.querySelector(".gaze circle.solid")).not.toBeNull();
+    expect(el.shadowRoot?.querySelector("clipPath#lid")).not.toBeNull();
+    el.remove();
+  });
+});

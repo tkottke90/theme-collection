@@ -123,7 +123,7 @@ or any framework that renders DOM.
 | `theme-textarea`                                | Form control          | `name`, `value`, `placeholder`, `rows`, `disabled`                                                                                     |
 | `theme-skeleton-heading`, `theme-skeleton-text` | Loading placeholders  | `width`                                                                                                                                |
 | `theme-rune-frame`                              | Tablet panel          | `heading`, `active`; slot content. One per view; use `theme-card` otherwise                                                            |
-| `theme-eye`                                     | Eye emblem            | `label` (omit to hide as decoration), `watching` (pulses the pupil); size with `--eye-size`                                            |
+| `theme-eye`                                     | Eye emblem            | `label` (omit to hide as decoration), `watching` (blinks, pupil looks around); size with `--eye-size`                                  |
 | `theme-rune-divider`                            | Circuit-line divider  | slot an optional short label                                                                                                           |
 | `theme-spinner`                                 | Loading spinner       | `label` (default "Loading"); size with `--spinner-size`                                                                                |
 

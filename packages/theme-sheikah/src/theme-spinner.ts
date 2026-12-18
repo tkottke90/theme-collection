@@ -4,8 +4,8 @@ import { themeStyles } from "./generated/theme-styles.js";
 
 /**
  * A loading spinner: the eye emblem at the centre of two counter-rotating
- * rune rings, with a glowing node orbiting the outer one and the pupil
- * pulsing. Announces itself as a status region named by `label`.
+ * rune rings, with a glowing node orbiting the outer one. The eye blinks and
+ * its pupil looks around. Announces itself as a status region named by `label`.
  */
 @customElement("theme-spinner")
 export class ThemeSpinner extends LitElement {
@@ -39,8 +39,8 @@ export class ThemeSpinner extends LitElement {
       .outer,
       .inner,
       .orbit,
-      .pupil {
-        transform-origin: 50px 50px;
+      .blink {
+        transform-origin: 50px 52px;
       }
       .outer {
         animation: spin 9s linear infinite;
@@ -51,32 +51,56 @@ export class ThemeSpinner extends LitElement {
       .orbit {
         animation: spin 2.4s linear infinite;
       }
-      .pupil {
-        transform-origin: 50px 50px;
-        animation: pulse 2.4s ease-in-out infinite;
+      .blink {
+        animation: blink 3.5s ease-in-out infinite;
+      }
+      .gaze {
+        animation: gaze 6s ease-in-out infinite;
       }
       @keyframes spin {
         to {
           transform: rotate(360deg);
         }
       }
-      @keyframes pulse {
+      /* A quick close and open, then a long pause. */
+      @keyframes blink {
         0%,
+        90%,
         100% {
-          transform: scale(1);
-          opacity: 0.7;
+          transform: scaleY(1);
         }
-        50% {
-          transform: scale(1.35);
-          opacity: 1;
+        94% {
+          transform: scaleY(0.06);
         }
       }
-      /* Reduced motion: hold still, keep the node visible so it still reads as a loader. */
+      /* The pupil and iris wander: centre, left, right, up, back to centre. */
+      @keyframes gaze {
+        0%,
+        12% {
+          transform: translate(0, 0);
+        }
+        22%,
+        38% {
+          transform: translate(-9px, 1px);
+        }
+        50%,
+        64% {
+          transform: translate(9px, 0);
+        }
+        76%,
+        86% {
+          transform: translate(1px, -3px);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         .outer,
         .inner,
         .orbit,
-        .pupil {
+        .blink,
+        .gaze {
           animation: none;
         }
       }
@@ -95,14 +119,23 @@ export class ThemeSpinner extends LitElement {
         <circle class="line" cx="50" cy="50" r="38" stroke-dasharray="2 9" />
       </g>
       <g class="orbit"><circle class="solid" cx="50" cy="4" r="3" /></g>
-      <g transform="translate(50 50) scale(0.42) translate(-50 -41)">
+      <g transform="translate(50 50) scale(0.42) translate(-50 -52)">
         <path class="solid" d="M50 4 L58 18 L42 18 Z" />
         <path class="solid" d="M26 12 L38 22 L22 26 Z" />
         <path class="solid" d="M74 12 L78 26 L62 22 Z" />
-        <path class="line stone" d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" stroke-width="3.5" />
-        <circle class="line" cx="50" cy="52" r="15" stroke-width="3.5" />
+        <g class="blink">
+          <path class="line stone" d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" stroke-width="3.5" />
+          <g clip-path="url(#lid)">
+            <g class="gaze">
+              <circle class="line" cx="50" cy="52" r="15" stroke-width="3.5" />
+              <circle class="solid" cx="50" cy="52" r="6" />
+            </g>
+          </g>
+        </g>
       </g>
-      <circle class="solid pupil" cx="50" cy="51" r="2.6" />
+      <defs>
+        <clipPath id="lid"><path d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" /></clipPath>
+      </defs>
     </svg>`;
   }
 }
