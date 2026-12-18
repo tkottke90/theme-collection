@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { EYE_BOTTOM, EYE_OUTLINE, EYE_TOP, eyeLashes } from "./eye-art.js";
 import { themeStyles } from "./generated/theme-styles.js";
 
 /**
@@ -92,17 +93,17 @@ export class ThemeEye extends LitElement {
 
   render() {
     const labelled = this.label !== "";
+    const top = EYE_TOP - 3;
+    const height = EYE_BOTTOM + 3 - top;
     return html`<svg
-      viewBox="0 0 100 80"
+      viewBox="0 ${top} 100 ${height}"
       role=${labelled ? "img" : "presentation"}
       aria-label=${labelled ? this.label : ""}
       aria-hidden=${labelled ? "false" : "true"}
     >
-      <path class="solid" d="M50 4 L58 18 L42 18 Z" />
-      <path class="solid" d="M26 12 L38 22 L22 26 Z" />
-      <path class="solid" d="M74 12 L78 26 L62 22 Z" />
+      ${eyeLashes}
       <g class="blink">
-        <path class="line stone" d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" />
+        <path class="line stone" d=${EYE_OUTLINE} />
         <g clip-path="url(#lid)">
           <g class="gaze">
             <circle class="line" cx="50" cy="52" r="15" />
@@ -110,9 +111,8 @@ export class ThemeEye extends LitElement {
           </g>
         </g>
       </g>
-      <path class="line stone" d="M50 67 L50 78" />
       <defs>
-        <clipPath id="lid"><path d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" /></clipPath>
+        <clipPath id="lid"><path d=${EYE_OUTLINE} /></clipPath>
       </defs>
     </svg>`;
   }

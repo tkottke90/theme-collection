@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { EYE_CENTRE_Y, EYE_OUTLINE, eyeLashes } from "./eye-art.js";
 import { themeStyles } from "./generated/theme-styles.js";
 
 /**
@@ -119,12 +120,10 @@ export class ThemeSpinner extends LitElement {
         <circle class="line" cx="50" cy="50" r="38" stroke-dasharray="2 9" />
       </g>
       <g class="orbit"><circle class="solid" cx="50" cy="4" r="3" /></g>
-      <g transform="translate(50 50) scale(0.42) translate(-50 -52)">
-        <path class="solid" d="M50 4 L58 18 L42 18 Z" />
-        <path class="solid" d="M26 12 L38 22 L22 26 Z" />
-        <path class="solid" d="M74 12 L78 26 L62 22 Z" />
+      <g transform="translate(50 50) scale(0.42) translate(-50 -${EYE_CENTRE_Y})">
+        ${eyeLashes}
         <g class="blink">
-          <path class="line stone" d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" stroke-width="3.5" />
+          <path class="line stone" d=${EYE_OUTLINE} stroke-width="3.5" />
           <g clip-path="url(#lid)">
             <g class="gaze">
               <circle class="line" cx="50" cy="52" r="15" stroke-width="3.5" />
@@ -134,7 +133,7 @@ export class ThemeSpinner extends LitElement {
         </g>
       </g>
       <defs>
-        <clipPath id="lid"><path d="M8 52 Q50 14 92 52 Q50 90 8 52 Z" /></clipPath>
+        <clipPath id="lid"><path d=${EYE_OUTLINE} /></clipPath>
       </defs>
     </svg>`;
   }
